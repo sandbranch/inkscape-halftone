@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halftone for Inkscape: error diffusion, Bayer, screens, vector dots and lines</title>
+<meta name="description" content="An Inkscape extension that halftones and dithers pictures for laser engraving, pen plotters and print: six error diffusion kernels, Bayer, halftone screens, and vector dots and lines, with one pixel per laser line.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Halftone for Inkscape">
+<meta property="og:description" content="Error diffusion, Bayer, halftone screens, and vector dots and lines, for laser engraving, pen plotters and print effects.">
+<meta property="og:url" content="https://sandbranch.github.io/inkscape-halftone/">
+<meta property="og:image" content="https://sandbranch.github.io/inkscape-halftone/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="mast">
+  <h1><img src="img/title.png" width="760" height="170" alt="Halftone"><span class="for">for Inkscape</span></h1>
+  <p class="lede">Halftone and dither pictures in Inkscape, for laser engraving,
+  pen plotters and print effects: <span class="menu">Extensions &gt; Images &gt; Halftone...</span></p>
+  <p class="slug">
+    <a href="https://github.com/sandbranch/inkscape-halftone">source</a> <i>/</i>
+    <a href="https://github.com/sandbranch/inkscape-halftone/issues">issues</a> <i>/</i>
+    <a href="#install">install</a> <i>/</i>
+    GPL-2.0-or-later
+  </p>
+</header>
+
+<main>
+
+<section id="plate-1">
+  <h2><span class="no">Plate 1</span> One ramp, every method</h2>
+  <p class="cap">A ramp from paper to full ink, 40 x 4 mm, run through the
+  extension with its defaults: 254 dpi, so each square is one 0.1 mm laser line,
+  a 0.5 mm screen cell at 45&deg;. Shown twice the size. The two vector rows
+  at the bottom use a 0.8 mm cell.</p>
+
+  <div class="ramps">
+    <div class="scale" aria-hidden="true"><span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span></div>
+    <figure><figcaption><b>Floyd-Steinberg</b> error diffusion</figcaption><img src="img/ramp-floyd-steinberg.png" width="400" height="40" alt="Ramp dithered with Floyd-Steinberg error diffusion"></figure>
+    <figure><figcaption><b>Jarvis, Judice, Ninke</b></figcaption><img src="img/ramp-jarvis.png" width="400" height="40" alt="Ramp dithered with Jarvis, Judice and Ninke error diffusion"></figure>
+    <figure><figcaption><b>Stucki</b></figcaption><img src="img/ramp-stucki.png" width="400" height="40" alt="Ramp dithered with Stucki error diffusion"></figure>
+    <figure><figcaption><b>Sierra</b></figcaption><img src="img/ramp-sierra.png" width="400" height="40" alt="Ramp dithered with Sierra error diffusion"></figure>
+    <figure><figcaption><b>Sierra Lite</b></figcaption><img src="img/ramp-sierra-lite.png" width="400" height="40" alt="Ramp dithered with Sierra Lite error diffusion"></figure>
+    <figure><figcaption><b>Atkinson</b> 3/4 of the error</figcaption><img src="img/ramp-atkinson.png" width="400" height="40" alt="Ramp dithered with Atkinson error diffusion; highlights and shadows clip"></figure>
+    <figure><figcaption><b>Ordered</b> Bayer 8 x 8</figcaption><img src="img/ramp-ordered-8.png" width="400" height="40" alt="Ramp with an 8 by 8 Bayer ordered dither"></figure>
+    <figure><figcaption><b>Ordered</b> Bayer 2 x 2</figcaption><img src="img/ramp-ordered-2.png" width="400" height="40" alt="Ramp with a 2 by 2 Bayer ordered dither: five flat steps"></figure>
+    <figure><figcaption><b>Threshold</b> 50 %</figcaption><img src="img/ramp-threshold.png" width="400" height="40" alt="Ramp thresholded at 50 percent: white half, black half"></figure>
+    <figure><figcaption><b>Screen</b> round dot</figcaption><img src="img/ramp-screen-round.png" width="400" height="40" alt="Ramp as a halftone screen with round dots"></figure>
+    <figure><figcaption><b>Screen</b> diamond dot</figcaption><img src="img/ramp-screen-diamond.png" width="400" height="40" alt="Ramp as a halftone screen with diamond dots"></figure>
+    <figure><figcaption><b>Screen</b> line</figcaption><img src="img/ramp-screen-line.png" width="400" height="40" alt="Ramp as a halftone line screen"></figure>
+    <figure class="vec"><figcaption><b>Halftone dots</b> vector</figcaption><img src="img/ramp-dots.svg" width="400" height="40" alt="Ramp as vector halftone dots that grow with the darkness"></figure>
+    <figure class="vec"><figcaption><b>Halftone lines</b> vector</figcaption><img src="img/ramp-lines.svg" width="400" height="40" alt="Ramp as vector lines that thicken with the darkness"></figure>
+  </div>
+  <p class="cap">Every method keeps the tone: a 30 % grey becomes 30 % ink,
+  on screens of any dot shape too (tested). Error diffusion loses a little
+  at the picture's edges, where error falls outside it. Dots and lines leave
+  out marks smaller than the laser or pen makes (0.1 mm by default), which is
+  why the lightest end of those two rows stays clean.</p>
+</section>
+
+<hr class="dither">
+
+<section id="plate-2">
+  <h2><span class="no">Plate 2</span> A shaded ball</h2>
+  <p class="cap">A test picture drawn for this page (no photograph), 25 x 25 mm,
+  then the extension. Raster results at 254 dpi, one screen pixel per laser line.</p>
+  <div class="balls">
+    <figure><img src="img/ball-original.png" width="250" height="250" class="smooth" alt="The grey original: a lit sphere above a soft shadow"><figcaption>the original</figcaption></figure>
+    <figure><img src="img/ball-floyd-steinberg.png" width="250" height="250" alt="The ball in Floyd-Steinberg dither"><figcaption>Floyd-Steinberg</figcaption></figure>
+    <figure><img src="img/ball-ordered.png" width="250" height="250" alt="The ball in Bayer 8 by 8 ordered dither"><figcaption>Ordered, Bayer 8 x 8</figcaption></figure>
+    <figure><img src="img/ball-screen.png" width="250" height="250" alt="The ball as a halftone screen of round dots, 0.6 mm cell"><figcaption>Screen, round, 0.6 mm</figcaption></figure>
+    <figure><img src="img/ball-dots.svg" width="250" height="250" alt="The ball as vector dots, one path"><figcaption>Dots, vector, 0.9 mm</figcaption></figure>
+    <figure><img src="img/ball-lines.svg" width="250" height="250" alt="The ball as vector lines at 45 degrees, one path"><figcaption>Lines, vector, 0.9 mm</figcaption></figure>
+  </div>
+</section>
+
+<hr class="dither">
+
+<section id="use">
+  <h2><span class="no">1</span> Using it</h2>
+  <div class="text">
+    <p>Select images, or other objects (Inkscape renders them first), or
+    nothing for every image in the drawing, and open
+    <span class="menu">Extensions &gt; Images &gt; Halftone...</span> The
+    result is drawn over each one at the same size, cropped the same way,
+    and the original is hidden (or kept, or deleted). It moves with the
+    image if they are grouped. Run it again on the result, or the original,
+    to replace it with other settings. The dialog has a live preview.</p>
+
+    <h3>Raster: one pixel per laser line</h3>
+    <p>The raster methods give a black and white picture with <b>one pixel
+    per laser line</b>. At 254 dpi (the default) a 200 mm wide image becomes
+    exactly 2000 pixels, one per 0.1 mm line, so the laser software has
+    nothing left to resample.</p>
+    <table class="methods">
+      <tr><th>Method</th><th>Character</th></tr>
+      <tr><td>Error diffusion: Floyd-Steinberg, Jarvis-Judice-Ninke, Stucki, Sierra, Sierra Lite</td><td>Most detail; scattered single dots. The larger kernels (Jarvis, Stucki, Sierra) give fewer worm patterns</td></tr>
+      <tr><td>Error diffusion: Atkinson</td><td>Passes on only 3/4 of the error: crisper, lighter shadows and highlights clip</td></tr>
+      <tr><td>Ordered (Bayer 2, 4, 8, 16)</td><td>Regular cross-hatch texture; burns evenly</td></tr>
+      <tr><td>Threshold</td><td>Plain black and white at 50 %</td></tr>
+      <tr><td>Halftone screen</td><td>Clustered dots on a rotated grid: round, diamond, square or line shape</td></tr>
+    </table>
+
+    <h3>Vector: one path</h3>
+    <p>For vector engraving, cutting or plotting.</p>
+    <table class="methods">
+      <tr><th>Method</th><th>Character</th></tr>
+      <tr><td>Halftone dots</td><td>A dot per grid cell, its area the darkness of the image there</td></tr>
+      <tr><td>Halftone lines</td><td>Parallel lines, as thick as the image is dark</td></tr>
+    </table>
+    <p>Both leave out marks smaller than the smallest the laser or pen
+    makes (0.1 mm by default), and are cut at the picture's edge. The
+    colour of the path is an option.</p>
+
+    <h3>Tone</h3>
+    <p>Brightness, contrast, gamma (above 1 lightens the middle tones,
+    which lasers tend to burn too dark) and invert (light marks on a dark
+    material, such as slate or anodised aluminium).</p>
+  </div>
+</section>
+
+<section id="kernels">
+  <h2><span class="no">2</span> The error diffusion kernels</h2>
+  <div class="text">
+    <p>Each pixel is set to ink or paper, and what that got wrong is handed
+    on to the pixels not yet done, in these shares. <b>X</b> is the pixel
+    just set; the numbers are divided by the figure under each table.</p>
+  </div>
+  <div class="kernels">
+<figure class="kernel"><table><tr><td class="e"></td><td class="e"></td><td class="x">X</td><td>7</td><td class="e"></td></tr><tr><td class="e"></td><td>3</td><td>5</td><td>1</td><td class="e"></td></tr></table><figcaption><b>Floyd-Steinberg</b> <span>&#247; 16</span></figcaption></figure>
+<figure class="kernel"><table><tr><td class="e"></td><td class="e"></td><td class="x">X</td><td>7</td><td>5</td></tr><tr><td>3</td><td>5</td><td>7</td><td>5</td><td>3</td></tr><tr><td>1</td><td>3</td><td>5</td><td>3</td><td>1</td></tr></table><figcaption><b>Jarvis, Judice, Ninke</b> <span>&#247; 48</span></figcaption></figure>
+<figure class="kernel"><table><tr><td class="e"></td><td class="e"></td><td class="x">X</td><td>8</td><td>4</td></tr><tr><td>2</td><td>4</td><td>8</td><td>4</td><td>2</td></tr><tr><td>1</td><td>2</td><td>4</td><td>2</td><td>1</td></tr></table><figcaption><b>Stucki</b> <span>&#247; 42</span></figcaption></figure>
+<figure class="kernel"><table><tr><td class="e"></td><td class="e"></td><td class="x">X</td><td>5</td><td>3</td></tr><tr><td>2</td><td>4</td><td>5</td><td>4</td><td>2</td></tr><tr><td class="e"></td><td>2</td><td>3</td><td>2</td><td class="e"></td></tr></table><figcaption><b>Sierra</b> <span>&#247; 32</span></figcaption></figure>
+<figure class="kernel"><table><tr><td class="e"></td><td class="e"></td><td class="x">X</td><td>2</td><td class="e"></td></tr><tr><td class="e"></td><td>1</td><td>1</td><td class="e"></td><td class="e"></td></tr></table><figcaption><b>Sierra Lite</b> <span>&#247; 4</span></figcaption></figure>
+<figure class="kernel"><table><tr><td class="e"></td><td class="e"></td><td class="x">X</td><td>1</td><td>1</td></tr><tr><td class="e"></td><td>1</td><td>1</td><td>1</td><td class="e"></td></tr><tr><td class="e"></td><td class="e"></td><td>1</td><td class="e"></td><td class="e"></td></tr></table><figcaption><b>Atkinson</b> <span>&#247; 8</span> <span class="note">(passes on 6/8)</span></figcaption></figure>
+  </div>
+  <p class="cap">Floyd and Steinberg (1976); Jarvis, Judice and Ninke (1976);
+  Stucki (1981); Frankie Sierra; Bill Atkinson. Atkinson's shares add up to
+  6/8: the rest of the error is dropped on purpose.</p>
+</section>
+
+<section id="fast">
+  <h2><span class="no">3</span> How error diffusion is fast in Python</h2>
+  <div class="text">
+    <p>Error diffusion is sequential: each pixel needs the errors of the
+    ones before it. But a pixel only needs pixels to its left and in rows
+    above, so every pixel on the same line <code>x + k*y</code> (k = 2 for
+    Floyd-Steinberg, 3 for the larger kernels) can be done at once with
+    numpy. Below, each pixel is numbered <code>x + 2y</code>; all the
+    pixels marked 9 are worked out together, once 8 and everything before
+    it is done.</p>
+  </div>
+  <table class="wave" aria-label="pixel grid numbered x + 2y"><tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td class="w">9</td><td>10</td><td>11</td></tr><tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td class="w">9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr><tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td class="w">9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr><tr><td>6</td><td>7</td><td>8</td><td class="w">9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr></table>
+  <div class="text">
+    <p>A 2000 x 2000 picture takes 0.3 s (Floyd-Steinberg) to 0.8 s
+    (Jarvis). The plain pixel-by-pixel version is kept in
+    <code>dither.py</code> as the reference; the tests check that both
+    give identical results for every kernel. Serpentine scanning
+    (alternate rows right to left) is not offered: it cannot be split up
+    this way.</p>
+  </div>
+</section>
+
+<hr class="dither">
+
+<section id="install">
+  <h2><span class="no">4</span> Getting it</h2>
+  <div class="text">
+    <p class="status">There is no release yet: install it from the
+    source. A packaged release will come.</p>
+<pre>git clone https://github.com/sandbranch/inkscape-halftone.git
+cd inkscape-halftone
+dev/install.sh            # symlinks into your Inkscape extensions folder
+dev/install.sh --uninstall</pre>
+    <p>Or copy <code>halftone.inx</code>, <code>halftone.py</code> and
+    <code>dither.py</code> into your Inkscape extensions folder, then
+    restart Inkscape. The menu entry is
+    <span class="menu">Extensions &gt; Images &gt; Halftone...</span></p>
+    <dl class="req">
+      <dt>Inkscape</dt>
+      <dd>Inkscape 1.4 (the extension and its tests are written against
+      inkex 1.4, the extension library Inkscape 1.4 ships).</dd>
+      <dt>Python</dt>
+      <dd>Python 3 with numpy and Pillow.</dd>
+      <dt>Flatpak</dt>
+      <dd><code>dev/install.sh</code> installs into the Flatpak's own
+      extensions folder,
+      <code>~/.var/app/org.inkscape.Inkscape/config/inkscape/extensions</code>,
+      when the Inkscape Flatpak is installed, and into
+      <code>~/.config/inkscape/extensions</code> otherwise. Set
+      <code>INKSCAPE_EXTENSIONS_DIR</code> to choose another folder.</dd>
+    </dl>
+    <h3>From the command line</h3>
+    <p>Extensions get no selection there, so every image is done:</p>
+<pre>inkscape in.svg --actions="org.sandbranch.filter.halftone.noprefs;export-filename:out.svg;export-do"</pre>
+    <h3>Tests</h3>
+<pre>python3 -m pytest tests/</pre>
+    <p><code>tests/test_dither.py</code> checks the kernels: wavefront
+    against reference against textbook error diffusion, tone kept by every
+    method and screen, Bayer matrices, dot sizes that cover the right area,
+    tone adjustments. <code>tests/test_halftone.py</code> runs the
+    extension through inkex in a document with 2 mm per user unit: raster
+    size per laser line, placement with <code>preserveAspectRatio</code>,
+    transforms and crops, the original hidden, kept or deleted, rerunning
+    on a result, dot and line coverage, smallest marks, and (when Inkscape
+    is installed) rendering a vector object first. They need inkex 1.4
+    (<code>pip install --no-deps inkex==1.4.0</code> plus lxml, numpy,
+    pillow, tinycss2, cssselect, pyparsing, packaging), as in the GitHub
+    workflow.</p>
+  </div>
+</section>
+
+<section id="credits">
+  <h2><span class="no">5</span> Where it comes from</h2>
+  <div class="text">
+    <p>The idea, and the choice of methods, come from Abhishek Sehgal's
+    <a href="https://github.com/abhishek-sehgal954/Inkscape_extensions_for_halftone_filters">Inkscape extensions for halftone filters</a>
+    (Google Summer of Code 2017, Portland State University, mentor Bart
+    Massey), written for Inkscape 0.92 and Python 2. This is a new
+    implementation; none of that code is used.</p>
+    <p>Error diffusion kernels: Floyd and Steinberg (1976), Jarvis, Judice
+    and Ninke (1976), Stucki (1981), Frankie Sierra, Bill Atkinson.</p>
+    <p>Further reading on the methods: Tanner Helland's
+    <a href="https://tannerhelland.com/2012/12/28/dithering-eleven-algorithms-source-code.html">Image Dithering: Eleven Algorithms and Source Code</a>
+    (2012), and Robert Ulichney's book <cite>Digital Halftoning</cite>
+    (MIT Press, 1987).</p>
+    <p>The figures on this page were made by running the extension, through
+    inkex as Inkscape runs it, on a ramp and a ball drawn for the purpose;
+    the title is the word set in DejaVu Serif and dithered by
+    <code>dither.py</code>.</p>
+  </div>
+</section>
+
+<section id="licence">
+  <h2><span class="no">6</span> Licence</h2>
+  <div class="text">
+    <p>GPL-2.0-or-later, see
+    <a href="https://github.com/sandbranch/inkscape-halftone/blob/main/COPYING">COPYING</a>.
+    Source and issues:
+    <a href="https://github.com/sandbranch/inkscape-halftone">github.com/sandbranch/inkscape-halftone</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <img src="img/ramp-floyd-steinberg.png" width="400" height="40" alt="">
+  <p>inkscape-halftone, part of <a href="https://github.com/sandbranch">sandbranch</a>.
+  Related: <a href="https://sandbranch.github.io/inkscape-devtools/">inkscape-devtools</a>,
+  <a href="https://sandbranch.github.io/inkscape-scalebar/">inkscape-scalebar</a>.</p>
+</footer>
+
+</body>
+</html>

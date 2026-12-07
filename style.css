@@ -1,0 +1,197 @@
+/* inkscape-halftone: a specimen sheet in one ink on warm paper, like a
+   laser test card. The rules and the title are real output of the
+   extension's own code. System fonts only. */
+
+:root {
+  --paper: #f3eee3;
+  --plate: #fffdf7;
+  --ink: #15120e;
+  --dim: #5a5247;
+  --burn: #8a3510;
+  --rule: #15120e;
+  --serif: "DejaVu Serif", Georgia, "Times New Roman", serif;
+  --mono: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0 auto;
+  max-width: 62rem;
+  padding: 2.5rem 2rem 3rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a { color: var(--burn); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover, a:focus { color: var(--ink); background: #e6dcc8; }
+
+img { image-rendering: pixelated; }
+img.smooth { image-rendering: auto; }
+
+/* masthead: the dithered title */
+.mast h1 { margin: 0; line-height: 1; }
+.mast h1 img {
+  display: block;
+  width: 760px;
+  max-width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.mast .for {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: normal;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin: 0.3rem 0 0 0.4rem;
+}
+.lede { font-size: 1.3rem; line-height: 1.45; max-width: 36em; margin: 1.6rem 0 0.6rem; }
+.slug { font-family: var(--mono); font-size: 0.85rem; color: var(--dim); }
+.slug i { font-style: normal; padding: 0 0.3em; }
+.menu { font-family: var(--mono); font-size: 0.88em; white-space: nowrap; background: #e6dcc8; padding: 0 0.25em; }
+
+/* sections */
+section { margin: 2.8rem 0; }
+h2 {
+  font-size: 1.55rem;
+  font-weight: bold;
+  margin: 0 0 0.9rem;
+  border-top: 3px solid var(--rule);
+  padding-top: 0.5rem;
+}
+h2 .no {
+  display: inline-block;
+  min-width: 5.5rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  vertical-align: 0.25em;
+}
+h3 { font-size: 1.1rem; margin: 1.8rem 0 0.4rem; }
+.text { max-width: 40em; }
+.text p { margin: 0.6rem 0 0.9rem; }
+code { font-family: var(--mono); font-size: 0.85em; }
+.cap { font-size: 0.92rem; color: var(--dim); max-width: 46em; }
+
+/* the rule between parts: a strip of Floyd-Steinberg from the ramp */
+hr.dither {
+  border: 0;
+  height: 6px;
+  margin: 3rem 0;
+  background: url(img/rule.png) 0 0 / 1000px 6px no-repeat;
+  image-rendering: pixelated;
+  opacity: 0.85;
+}
+
+/* plate 1: the ramps */
+.ramps {
+  background: var(--plate);
+  border: 1px solid var(--ink);
+  padding: 1rem 1.2rem 1.2rem;
+  margin: 1rem 0;
+}
+.ramps figure {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 6px;
+}
+.ramps figcaption { font-family: var(--mono); font-size: 0.78rem; line-height: 1.3; text-align: right; color: var(--dim); }
+.ramps figcaption b { display: block; color: var(--ink); font-size: 0.85rem; }
+.ramps img { display: block; width: 800px; max-width: 100%; height: auto; }
+.ramps .vec img { image-rendering: auto; }
+.ramps .scale {
+  margin-left: 14rem;
+  max-width: 800px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--dim);
+  border-bottom: 1px solid var(--dim);
+  margin-bottom: 8px;
+}
+
+/* plate 2: the balls */
+.balls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem 1.2rem;
+  margin: 1rem 0;
+}
+.balls figure { margin: 0; flex: 0 0 250px; }
+.balls img { display: block; width: 250px; height: 250px; background: #fff; border: 1px solid var(--ink); }
+.balls figcaption { font-family: var(--mono); font-size: 0.8rem; margin-top: 0.3rem; }
+
+/* tables of methods */
+table.methods { border-collapse: collapse; margin: 0.6rem 0 1rem; font-size: 0.95rem; width: 100%; }
+table.methods th, table.methods td { text-align: left; vertical-align: top; padding: 0.4rem 0.8rem 0.4rem 0; border-bottom: 1px solid #c9bfae; }
+table.methods th { font-family: var(--mono); font-size: 0.78rem; font-weight: normal; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 2px solid var(--ink); }
+table.methods td:first-child { width: 42%; font-weight: bold; }
+
+/* the kernel matrices */
+.kernels { display: flex; flex-wrap: wrap; gap: 1.6rem 2.2rem; margin: 1.2rem 0; }
+.kernel { margin: 0; }
+.kernel table { border-collapse: collapse; font-family: var(--mono); font-size: 0.95rem; }
+.kernel td {
+  width: 2.3rem; height: 2.3rem;
+  text-align: center;
+  border: 1px solid var(--ink);
+  background: var(--plate);
+}
+.kernel td.e { border-color: transparent; background: transparent; }
+.kernel td.x { background: var(--ink); color: var(--paper); font-weight: bold; }
+.kernel figcaption { font-family: var(--mono); font-size: 0.8rem; margin-top: 0.4rem; }
+.kernel figcaption b { font-family: var(--serif); font-size: 0.95rem; }
+.kernel figcaption span { white-space: nowrap; }
+.kernel .note { color: var(--burn); }
+
+/* the wavefront grid */
+table.wave { border-collapse: collapse; font-family: var(--mono); font-size: 0.85rem; margin: 0.6rem 0 1rem; }
+table.wave td { width: 2.2rem; height: 2rem; text-align: center; border: 1px solid #b9ae9b; color: var(--dim); background: var(--plate); }
+table.wave td.w { background: var(--ink); color: var(--paper); font-weight: bold; border-color: var(--ink); }
+
+/* install */
+.status { font-weight: bold; border-left: 6px solid var(--burn); padding-left: 0.8rem; }
+pre {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  max-width: 100%;
+}
+dl.req dt { font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.9rem; }
+dl.req dd { margin: 0.15rem 0 0 0; }
+dl.req code { overflow-wrap: anywhere; }
+
+footer.colophon { margin-top: 4rem; border-top: 3px solid var(--rule); padding-top: 1rem; font-size: 0.9rem; color: var(--dim); }
+footer.colophon img { display: block; width: 100%; height: 22px; object-fit: cover; object-position: left; opacity: 0.8; mix-blend-mode: multiply; }
+
+@media (max-width: 700px) {
+  body { padding: 1.2rem 1rem 2rem; font-size: 16px; }
+  .lede { font-size: 1.1rem; }
+  .mast h1 img { image-rendering: auto; }
+  .ramps { padding: 0.7rem; }
+  .ramps figure { grid-template-columns: 1fr; gap: 0.15rem; margin-bottom: 10px; }
+  .ramps figcaption { text-align: left; }
+  .ramps figcaption b { display: inline; }
+  .ramps .scale { margin-left: 0; }
+  .balls { gap: 1rem 0.8rem; }
+  .balls figure { flex: 0 0 calc(50% - 0.4rem); }
+  .balls img { width: 100%; height: auto; }
+  h2 .no { display: block; min-width: 0; }
+  .kernel td { width: 1.9rem; height: 1.9rem; }
+  table.wave td { width: 1.55rem; height: 1.6rem; font-size: 0.75rem; }
+  table.methods td:first-child { width: 45%; }
+}
