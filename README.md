@@ -41,6 +41,22 @@ Tone: brightness, contrast, gamma (above 1 lightens the middle tones,
 which lasers tend to burn too dark) and invert (light marks on a dark
 material, such as slate or anodised aluminium).
 
+## Download
+
+[Release 0.1.0](https://github.com/sandbranch/inkscape-halftone/releases/tag/v0.1.0): download
+[`inkscape-halftone-0.1.0.zip`](https://github.com/sandbranch/inkscape-halftone/releases/download/v0.1.0/inkscape-halftone-0.1.0.zip), unzip it into
+Inkscape's user extensions folder and restart Inkscape:
+
+    mkdir -p ~/.config/inkscape/extensions
+    unzip inkscape-halftone-0.1.0.zip -d ~/.config/inkscape/extensions
+
+so that you have `~/.config/inkscape/extensions/halftone/`. With the
+Inkscape Flatpak the folder is
+`~/.var/app/org.inkscape.Inkscape/config/inkscape/extensions`; Edit >
+Preferences > System > User extensions shows it. Checked with the native
+Inkscape 1.4.3 on Linux; `INSTALL.txt` in the folder says how to
+uninstall. Or install from the repository as below.
+
 ## Install
 
     dev/install.sh            # symlinks into your Inkscape extensions folder
