@@ -170,8 +170,20 @@
 <section id="install">
   <h2><span class="no">4</span> Getting it</h2>
   <div class="text">
-    <p class="status">There is no release yet: install it from the
-    source. A packaged release will come.</p>
+    <p>Download release 0.1.0,
+    <a href="https://github.com/sandbranch/inkscape-halftone/releases/download/v0.1.0/inkscape-halftone-0.1.0.zip"><code>inkscape-halftone-0.1.0.zip</code></a>
+    (<a href="https://github.com/sandbranch/inkscape-halftone/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>,
+    <a href="https://github.com/sandbranch/inkscape-halftone/releases/tag/v0.1.0">release notes</a>),
+    unzip it into Inkscape's user extensions folder and restart Inkscape:</p>
+<pre>mkdir -p ~/.config/inkscape/extensions
+unzip inkscape-halftone-0.1.0.zip -d ~/.config/inkscape/extensions</pre>
+    <p>That gives you <code>~/.config/inkscape/extensions/halftone/</code>.
+    With the Inkscape Flatpak the folder is
+    <code>~/.var/app/org.inkscape.Inkscape/config/inkscape/extensions</code>;
+    <span class="menu">Edit &gt; Preferences &gt; System &gt; User extensions</span> shows it.
+    Checked with the native Inkscape 1.4.3 on Linux. <code>INSTALL.txt</code> in
+    the folder says how to uninstall.</p>
+    <p>Or install it from the source:</p>
 <pre>git clone https://github.com/sandbranch/inkscape-halftone.git
 cd inkscape-halftone
 dev/install.sh            # symlinks into your Inkscape extensions folder
